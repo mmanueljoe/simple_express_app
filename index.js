@@ -19,7 +19,7 @@ app.use(express.json());
 // custom middleware function that logs the HTTP method and URL of each incoming request to the console. This is useful for debugging and monitoring purposes, as it provides insight into the traffic hitting the server.
 app.use((req, res, next) => {
     const timestamp = new Date().toISOString();
-    console.log(`${req.method} ${res.url} - ${timestamp}`);
+    console.log(`${req.method} ${req.url} - ${timestamp}`);
     next(); // calls the next middleware function in the stack
     // without calling next(), the request would be left hanging and the server would not respond to the client
 })
@@ -43,7 +43,7 @@ app.get("/users", (req, res) => {
 });
 
 // GET - /users/:id - returns a single user by their ID
-app.get("/users/:id", (req, res) => {
+app.get("/users/:id", (req, res, next) => {
     // parse int because req.params.id is always a string, but our user IDs are integers. This allows us to compare the user ID from the URL with the IDs in our users array correctly.
     try{
 
